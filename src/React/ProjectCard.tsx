@@ -226,6 +226,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const closeModal = () => {
     setIsModalOpen(false);
   };
+
   return (
     <MotionProvider>
       <style>{`
