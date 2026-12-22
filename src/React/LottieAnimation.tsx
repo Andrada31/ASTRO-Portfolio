@@ -17,6 +17,8 @@ interface LottieAnimationProps {
  * it backwards would run its draw-in in reverse and make the rings vanish.
  */
 const HOVER_SPIN = -40;
+/** Outer ring radius as a fraction of the graphic's width (measured: 116 / 340). */
+const RING_RADIUS = 0.345;
 /** How quickly the spin eases in and out (higher = snappier). */
 const EASE_RATE = 2.5;
 
@@ -132,8 +134,18 @@ const LottieAnimation: React.FC<LottieAnimationProps> = ({
     frame.current = requestAnimationFrame(tick);
   };
 
-  const onPointerEnter = (e: React.PointerEvent) => {
+  // Spin only while the pointer is inside the outer ring, not the whole square
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    const inside = Math.hypot(dx, dy) <= RING_RADIUS * Math.min(r.width, r.height);
+    if (!inside) {
+      target.current = 0;
+      return;
+    }
+    if (target.current === HOVER_SPIN) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     target.current = HOVER_SPIN;
     run();
@@ -148,7 +160,7 @@ const LottieAnimation: React.FC<LottieAnimationProps> = ({
       aria-hidden="true"
       draggable={false}
       onDragStart={(e) => e.preventDefault()}
-      onPointerEnter={onPointerEnter}
+      onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       style={{
         width,
