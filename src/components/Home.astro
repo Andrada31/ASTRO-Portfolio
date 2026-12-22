@@ -3,13 +3,21 @@ import LottieAnimation from "../React/LottieAnimation.tsx";
 import LogoWall from "../components/LogoWall.astro";
 import SkillsList from "../React/SkillsList.tsx";
 import RadarChartComponent from "../React/RadarChartComponent.tsx";
+
+const headline = "Web & AI Developer".split(" ");
 ---
 
 <section class="text-[var(--white)] mt-12 md:mt-0" id="home">
   <div class="max-w-5xl mx-auto space-y-6 md:py-36 pb-14">
     <div class="flex flex-col-reverse lg:flex-row items-center gap-x-4">
       <!-- Lottie -->
-      <div class="flex justify-start">
+      <div
+        class="flex justify-start"
+        data-animate="scale"
+        data-animate-trigger="load"
+        data-delay="0.3"
+        data-duration="0.9"
+      >
         <LottieAnimation
           client:load
           path="/ASTRO-Portfolio/transformer.json"
@@ -20,15 +28,38 @@ import RadarChartComponent from "../React/RadarChartComponent.tsx";
 
       <!-- Title -->
       <div class="flex flex-col items-start text-left space-y-4">
-        <p class="text-md md:text-lg text-[var(--white-icon)] shiny-white">
+        <p
+          class="text-md md:text-lg text-[var(--white-icon)] shiny-white"
+          data-animate="fade-up"
+          data-animate-trigger="load"
+        >
           Hi, I'm Andrada Paraczki
         </p>
         <h1
           class="text-[var(--white)] text-5xl md:text-6xl font-medium text-pretty leading-none"
+          data-animate="reveal-words"
+          data-animate-trigger="load"
+          data-delay="0.1"
         >
-          Web & AI Developer
+          {
+            headline.map((word, i) => (
+              <>
+                <span class="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
+                  <span class="inline-block" data-word>
+                    {word}
+                  </span>
+                </span>
+                {i < headline.length - 1 && " "}
+              </>
+            ))
+          }
         </h1>
-        <div class="flex justify-start gap-2 pt-3 md:pt-6">
+        <div
+          class="flex justify-start gap-2 pt-3 md:pt-6"
+          data-animate-stagger="0.07"
+          data-animate-trigger="load"
+          data-delay="0.45"
+        >
           <a
             target="_blank"
             href="https://github.com/Andrada31"
@@ -97,10 +128,18 @@ import RadarChartComponent from "../React/RadarChartComponent.tsx";
     </div>
 
     <!-- Technologies -->
-    <LogoWall />
-    <div class="flex flex-col lg:flex-row items-center gap-12">
-      <SkillsList client:visible />
-      <div class="w-full h-[320px] md:h-[450px] pt-20">
+    <div data-animate="fade" data-duration="1">
+      <LogoWall />
+    </div>
+    <div class="flex flex-col lg:flex-row items-center lg:items-start gap-12">
+      <div data-animate="fade-up">
+        <SkillsList client:visible />
+      </div>
+      <div
+        class="w-full h-[320px] md:h-[450px] pt-20"
+        data-animate="fade-up"
+        data-delay="0.15"
+      >
         <RadarChartComponent client:visible />
       </div>
     </div>

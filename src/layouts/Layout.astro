@@ -34,12 +34,29 @@ const favicon = await getImage({ src: faviconSrc, width: 64, format: "png" });
     <meta property="og:site_name" content="Andrada Paraczki Portfolio" />
 
     <title>{title}</title>
+
+    <!--
+      Runs before first paint: hides [data-animate] elements only when motion is
+      wanted. If the animation script never starts, everything is shown again.
+    -->
+    <script is:inline>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion-ready");
+        setTimeout(function () {
+          if (!window.__motionStarted)
+            document.documentElement.classList.remove("motion-ready");
+        }, 4000);
+      }
+    </script>
   </head>
   <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
     <div class="absolute inset-0 -z-10">
       <LiquidBackground client:idle />
     </div>
     <slot />
+    <script>
+      import "../scripts/motion.ts";
+    </script>
   </body>
 </html>
 
@@ -74,6 +91,15 @@ const favicon = await getImage({ src: faviconSrc, width: 64, format: "png" });
     box-sizing: border-box;
     padding: 0;
     margin: 0;
+  }
+
+  /* Starting state for src/scripts/motion.ts entrance animations */
+  html.motion-ready [data-animate]:not([data-animate="reveal-words"]),
+  html.motion-ready [data-animate-stagger] > * {
+    opacity: 0;
+  }
+  html.motion-ready [data-animate="reveal-words"] [data-word] {
+    transform: translateY(110%);
   }
 
   *::selection {

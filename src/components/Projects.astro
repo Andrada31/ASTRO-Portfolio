@@ -5,10 +5,11 @@ import s5 from "@/assets/projects/s5.png";
 import s3 from "@/assets/projects/s3.png";
 import b1 from "@/assets/projects/b1.png";
 import japan from "@/assets/projects/japan.png";
+import reacteca from "@/assets/projects/reacteca.png";
 
 // Cards render at ~440px wide, so 900px covers 2x screens
-const [s5Src, s3Src, b1Src, japanSrc] = await Promise.all(
-  [s5, s3, b1, japan].map(async (src) => {
+const [s5Src, s3Src, b1Src, japanSrc, reactecaSrc] = await Promise.all(
+  [s5, s3, b1, japan, reacteca].map(async (src) => {
     const image = await getImage({ src, width: 900, format: "webp" });
     return image.src;
   }),
@@ -20,8 +21,16 @@ const [s5Src, s3Src, b1Src, japanSrc] = await Promise.all(
   class="py-12 md:py-20 text-[var(--white)]"
 >
   <div class="max-w-5xl mx-auto">
-    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">My work</h2>
-    <h3 class="text-4xl md:text-5xl font-medium mb-8">Projects</h3>
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec" data-animate="fade-up">
+      My work
+    </h2>
+    <h3
+      class="text-4xl md:text-5xl font-medium mb-8"
+      data-animate="fade-up"
+      data-delay="0.08"
+    >
+      Projects
+    </h3>
 
     <div
       class="grid grid-cols-1 md:grid-cols-2 gap-14 justify-center items-center"
@@ -29,6 +38,7 @@ const [s5Src, s3Src, b1Src, japanSrc] = await Promise.all(
       <div class="flex justify-center md:justify-start">
         <ProjectCard
           client:visible={{ rootMargin: "200px" }}
+          delay={0}
           text_m="Transfer Learning in Astronomy"
           text_s="Local"
           image={s5Src}
@@ -38,7 +48,22 @@ const [s5Src, s3Src, b1Src, japanSrc] = await Promise.all(
           media={[
             { type: 'video', url: '/ASTRO-Portfolio/videos/transfer-learning.mp4' }
           ]}
-          overview="My Bachelor's Thesis explores how Transfer Learning can help in the training of pretrained CNN models (VGG16, ResNet50, EfficientNet) for classification, and YOLO object detection algorithms (YOLOv8-c and YOLOv11n) to classify and detect deep space objects (DSOs). The web interface allows users to run live inference on telescope imagery, visualize activation maps using Grad-CAM, and compare model performances."
+          overview="My Bachelor's thesis explores how transfer learning helps pretrained CNNs (VGG16, ResNet50, EfficientNet) and YOLO detectors (YOLOv8-c, YOLOv11n) classify and detect deep-space objects (DSOs). A web interface runs live inference on telescope imagery and compares the models."
+          facts={[
+            { label: 'Type', value: 'Thesis' },
+            { label: 'Focus', value: 'Vision AI' },
+            { label: 'Role', value: 'Sole author' }
+          ]}
+          highlights={[
+            'Classifies DSOs with VGG16, ResNet50, EfficientNet',
+            'Detects deep-space objects with YOLOv8 and v11',
+            'Live inference with Grad-CAM activation maps'
+          ]}
+          contributions={[
+            'Fine-tuned and evaluated every model',
+            'Built the React interface for live inference',
+            'Wrote the thesis and the model comparisons'
+          ]}
           techStack={[
             { name: 'Python', icon: '/ASTRO-Portfolio/svg/python.svg' },
             { name: 'TensorFlow', icon: '/ASTRO-Portfolio/svg/TensorFlow.svg' },
@@ -52,6 +77,7 @@ const [s5Src, s3Src, b1Src, japanSrc] = await Promise.all(
       <div class="flex justify-center md:justify-start">
         <ProjectCard
           client:visible={{ rootMargin: "200px" }}
+          delay={0.12}
           text_m="NEXUS Ecosystem"
           text_s="LIVE"
           image={s3Src}
@@ -61,7 +87,21 @@ const [s5Src, s3Src, b1Src, japanSrc] = await Promise.all(
           media={[
             { type: 'video', url: '/ASTRO-Portfolio/videos/nexus.mp4' }
           ]}
-          overview="NEXUS Ecosystem is a submission management platform featuring JSON-defined dynamic forms, granular group-based authorization, configurable workflows, status history, and external institutional integrations (Webcon BPS). The architecture relies on a robust Backend (NestJS) for access rules and validations, a dynamic Frontend (Next.js & React) for user interactions, and PostgreSQL as the single source of truth for relational data and JSONB responses."
+          overview="NEXUS Ecosystem is a submission management platform with dynamic forms, configurable workflows and institutional integrations. A NestJS backend enforces access rules and validation, a Next.js and React frontend handles user interactions, and PostgreSQL holds relational data and JSONB responses."
+          facts={[
+            { label: 'Focus', value: 'Full-stack' },
+            { label: 'Role', value: 'Frontend dev' },
+            { label: 'Now', value: 'Maintainer' }
+          ]}
+          highlights={[
+            'Dynamic forms defined in JSON',
+            'Group-based access and configurable workflows',
+            'Status history and Webcon BPS integration'
+          ]}
+          contributions={[
+            'Built the Next.js and React frontend',
+            'Now maintain the whole stack: NestJS, PostgreSQL, Docker'
+          ]}
           techStack={[
             { name: 'Next.js', icon: '/ASTRO-Portfolio/svg/next.svg' },
             { name: 'React', icon: '/ASTRO-Portfolio/svg/react.svg' },
@@ -75,6 +115,44 @@ const [s5Src, s3Src, b1Src, japanSrc] = await Promise.all(
       <div class="flex justify-center md:justify-start">
         <ProjectCard
           client:visible={{ rootMargin: "200px" }}
+          delay={0}
+          text_m="Reacteca"
+          text_s="LIVE"
+          image={reactecaSrc}
+          logo="/ASTRO-Portfolio/svg/react.svg"
+          codeLink="https://github.com/Andrada31/Reacteca"
+          externalLink="https://andrada31.github.io/Reacteca/"
+          media={[
+            { type: 'video', url: '/ASTRO-Portfolio/videos/reacteca.mp4' }
+          ]}
+          overview="Reacteca is my personal React component library, built on shadcn/ui and Tailwind CSS v4 with framer-motion animations. Every component gets its own page with a live Preview, its Code and an AI-ready Prompt. Components are discovered automatically from their folder and demos are code-split, so the library grows without extra setup."
+          facts={[
+            { label: 'Type', value: 'UI library' },
+            { label: 'Focus', value: 'Frontend' },
+            { label: 'Role', value: 'Sole author' }
+          ]}
+          highlights={[
+            'Live preview at 3 widths, in both themes',
+            'AI-ready prompt for every component',
+            'Ctrl+K search across the whole library'
+          ]}
+          contributions={[
+            'Designed and built the site and every component',
+            'Set up auto-deploys to GitHub Pages on every push'
+          ]}
+          techStack={[
+            { name: 'React', icon: '/ASTRO-Portfolio/svg/react.svg' },
+            { name: 'TypeScript', icon: '/ASTRO-Portfolio/svg/typeScript.svg' },
+            { name: 'Tailwind CSS', icon: '/ASTRO-Portfolio/svg/tailwindcss.svg' },
+            { name: 'Vite', icon: '/ASTRO-Portfolio/svg/vite.svg' },
+            { name: 'GitHub Pages', icon: '/ASTRO-Portfolio/svg/github.svg' }
+          ]}
+        />
+      </div>
+      <div class="flex justify-center md:justify-start">
+        <ProjectCard
+          client:visible={{ rootMargin: "200px" }}
+          delay={0.12}
           text_m="Blackboard"
           text_s="In progress.."
           image={b1Src}
@@ -85,6 +163,21 @@ const [s5Src, s3Src, b1Src, japanSrc] = await Promise.all(
             { type: 'video', url: '/ASTRO-Portfolio/videos/blackboard.mp4' }
           ]}
           overview="A modern, digital drawing application. Features include multi-layer support with visibility and opacity controls, drawing tools (pencil, eraser, shapes, text, fill), and an intuitive floating toolbar interface. State is managed via React Context API, using HTML5 Canvas API for real-time drawing operations."
+          facts={[
+            { label: 'Type', value: 'Drawing app' },
+            { label: 'Focus', value: 'Canvas' },
+            { label: 'Role', value: 'Sole author' }
+          ]}
+          highlights={[
+            'Layers with visibility and opacity controls',
+            'Pencil, eraser, shapes, text and fill tools',
+            'Real-time drawing on the Canvas API'
+          ]}
+          contributions={[
+            'Designed the UI and the floating toolbar',
+            'Built the layer system and drawing tools',
+            'Managed app state with the React Context API'
+          ]}
           techStack={[
             { name: 'Next.js', icon: '/ASTRO-Portfolio/svg/next.svg' },
             { name: 'React', icon: '/ASTRO-Portfolio/svg/react.svg' },
@@ -97,6 +190,7 @@ const [s5Src, s3Src, b1Src, japanSrc] = await Promise.all(
       <div class="flex justify-center md:justify-start">
         <ProjectCard
           client:visible={{ rootMargin: "200px" }}
+          delay={0}
           text_m="Japan Parallax"
           text_s="Demo"
           image={japanSrc}
@@ -107,6 +201,20 @@ const [s5Src, s3Src, b1Src, japanSrc] = await Promise.all(
             { type: 'video', url: '/ASTRO-Portfolio/videos/japan-parallax.mp4' }
           ]}
           overview="A visually stunning showcase website demonstrating advanced CSS and JavaScript parallax scrolling techniques, beautifully themed around Japanese culture and landscapes."
+          facts={[
+            { label: 'Type', value: 'Website' },
+            { label: 'Focus', value: 'Parallax' },
+            { label: 'Role', value: 'Sole author' }
+          ]}
+          highlights={[
+            'Layered parallax scrolling in CSS and JS',
+            'Themed on Japanese culture and landscapes',
+            'No framework: plain HTML, CSS and JS'
+          ]}
+          contributions={[
+            'Designed the layout and visual theme',
+            'Built the parallax effects in plain CSS and JS'
+          ]}
           techStack={[
             { name: 'HTML5', icon: '/ASTRO-Portfolio/svg/HTML5.svg' },
             { name: 'CSS3', icon: '/ASTRO-Portfolio/svg/CSS3.svg' },
@@ -115,11 +223,12 @@ const [s5Src, s3Src, b1Src, japanSrc] = await Promise.all(
         />
       </div>
     </div>
+    <div class="mt-14" data-animate="fade-up">
     <a
       target="_blank"
       href="https://github.com/Andrada31"
       aria-label="GitHub"
-      class="w-full flex items-center justify-center gap-2 mt-14 text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out bg-[var(--surface-2)] p-3 rounded-full hover:bg-[var(--surface-3)] hover:scale-105"
+      class="w-full flex items-center justify-center gap-2 text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out bg-[var(--surface-2)] p-3 rounded-full hover:bg-[var(--surface-3)] hover:scale-105"
     >
       <span class="md:text-lg text-md">More projects on</span>
       <svg
@@ -133,5 +242,6 @@ const [s5Src, s3Src, b1Src, japanSrc] = await Promise.all(
         ></path>
       </svg>
     </a>
+    </div>
   </div>
 </section>

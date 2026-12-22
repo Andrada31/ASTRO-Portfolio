@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { AnimatePresence, m, useAnimationControls } from "framer-motion";
+import { AnimatePresence, m, useAnimationControls } from "motion/react";
 import {
   doc,
   onSnapshot,

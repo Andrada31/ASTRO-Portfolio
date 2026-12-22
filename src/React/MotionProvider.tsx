@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 
 // Each Astro island is its own React root, so every animated island wraps
 // itself in this. `strict` makes sure only the lightweight `m` component is used.

@@ -1,11 +1,17 @@
 <section id="contact" class="w-full py-12 md:py-20">
   <div class="max-w-5xl mx-auto">
-    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Let's talk</h2>
-    <h3 class="text-4xl md:text-5xl font-medium text-[var(--white)] mb-6">
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec" data-animate="fade-up">
+      Let's talk
+    </h2>
+    <h3
+      class="text-4xl md:text-5xl font-medium text-[var(--white)] mb-6"
+      data-animate="fade-up"
+      data-delay="0.08"
+    >
       Contact
     </h3>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div class="text-[var(--white-icon)]">
+      <div class="text-[var(--white-icon)]" data-animate="fade-up" data-delay="0.15">
         <p class="mb-4">
           Have a question or a project in mind? Feel free to reach out.
         </p>
@@ -19,6 +25,8 @@
         <form
           id="contact-form"
           class="flex flex-col gap-4"
+          data-animate-stagger="0.08"
+          data-delay="0.2"
         >
           <input
             type="text"
@@ -58,7 +66,11 @@
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-4 right-4 bg-[var(--accent)] text-[var(--white)] px-4 py-3 rounded-lg transform transition-all duration-300 translate-y-20 opacity-0 z-50 pointer-events-none flex items-center gap-2">
+  <div
+    id="toast"
+    class="fixed bottom-4 right-4 bg-[var(--accent)] text-[var(--white)] px-4 py-3 rounded-lg z-50 pointer-events-none flex items-center gap-2"
+    style="opacity: 0; transform: translateY(80px)"
+  >
     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[var(--sec)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
@@ -66,27 +78,48 @@
   </div>
 </section>
 
-<script type="module" is:inline>
-  const form = document.getElementById("contact-form");
+<script>
+  import { animate } from "motion";
+  import { easeOut } from "../scripts/motion";
+
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
   const toast = document.getElementById("toast");
+  const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Prevent injection in inputs by removing < and > characters
-  const inputs = form.querySelectorAll("input, textarea");
-  inputs.forEach((input) => {
-    input.addEventListener("input", (e) => {
-      e.target.value = e.target.value.replace(/[<>]/g, "");
+  form
+    ?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")
+    .forEach((input) => {
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/[<>]/g, "");
+      });
     });
-  });
 
-  form.addEventListener("submit", (e) => {
+  let toastVisible = false;
+  let hideTimer: number | undefined;
+
+  form?.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (!toast) return;
 
-    // Show toast
-    toast.classList.remove("translate-y-20", "opacity-0");
-    
-    // Hide toast after 3 seconds
-    setTimeout(() => {
-      toast.classList.add("translate-y-20", "opacity-0");
+    if (!toastVisible) {
+      toastVisible = true;
+      animate(
+        toast,
+        { opacity: [0, 1], y: [80, 0], scale: [0.96, 1] },
+        { duration: instant ? 0 : 0.45, ease: easeOut },
+      );
+    }
+
+    // Hide toast after 3 seconds (restarted by every submit)
+    clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(() => {
+      toastVisible = false;
+      animate(
+        toast,
+        { opacity: 0, y: 80 },
+        { duration: instant ? 0 : 0.3, ease: "easeIn" },
+      );
     }, 3000);
   });
 </script>

@@ -57,7 +57,7 @@ interface LiquidEtherWebGL {
 const defaultColors = ["#0a1a3c", "#1e3a8a", "#6c88da"];
 
 export default function LiquidEther({
-  mouseForce = 20,
+  mouseForce = 12,
   cursorSize = 100,
   isViscous = false,
   viscous = 30,
@@ -187,35 +187,53 @@ export default function LiquidEther({
       takeoverDuration = 0.25;
       takeoverFrom = new THREE.Vector2();
       takeoverTo = new THREE.Vector2();
+      // Where the real pointer is; `coords` glides towards it so the haze
+      // trails behind the cursor instead of snapping to it.
+      target = new THREE.Vector2();
+      hasTarget = false;
+      /** Higher = follows faster. ~4 means it covers most of the gap in ~0.5s. */
+      followRate = 4;
+      lastUpdate = performance.now();
       onInteract: (() => void) | null = null;
       private _onMouseMove = this.onDocumentMouseMove.bind(this);
       private _onTouchStart = this.onDocumentTouchStart.bind(this);
       private _onTouchMove = this.onDocumentTouchMove.bind(this);
-      private _onMouseEnter = this.onMouseEnter.bind(this);
       private _onMouseLeave = this.onMouseLeave.bind(this);
       private _onTouchEnd = this.onTouchEnd.bind(this);
+      // The canvas sits behind the page content (-z-10), so the content receives
+      // every pointer event and the container itself never would. Listen on the
+      // window instead and hit-test against the container's on-screen rect.
       init(container: HTMLElement) {
         this.container = container;
-        container.addEventListener("mousemove", this._onMouseMove);
-        container.addEventListener("touchstart", this._onTouchStart, {
+        window.addEventListener("mousemove", this._onMouseMove, {
           passive: true,
         });
-        container.addEventListener("touchmove", this._onTouchMove, {
+        window.addEventListener("touchstart", this._onTouchStart, {
           passive: true,
         });
-        container.addEventListener("mouseenter", this._onMouseEnter);
-        container.addEventListener("mouseleave", this._onMouseLeave);
-        container.addEventListener("touchend", this._onTouchEnd);
+        window.addEventListener("touchmove", this._onTouchMove, {
+          passive: true,
+        });
+        document.documentElement.addEventListener(
+          "mouseleave",
+          this._onMouseLeave
+        );
+        window.addEventListener("touchend", this._onTouchEnd);
       }
       dispose() {
-        const c = this.container;
-        if (!c) return;
-        c.removeEventListener("mousemove", this._onMouseMove);
-        c.removeEventListener("touchstart", this._onTouchStart);
-        c.removeEventListener("touchmove", this._onTouchMove);
-        c.removeEventListener("mouseenter", this._onMouseEnter);
-        c.removeEventListener("mouseleave", this._onMouseLeave);
-        c.removeEventListener("touchend", this._onTouchEnd);
+        window.removeEventListener("mousemove", this._onMouseMove);
+        window.removeEventListener("touchstart", this._onTouchStart);
+        window.removeEventListener("touchmove", this._onTouchMove);
+        document.documentElement.removeEventListener(
+          "mouseleave",
+          this._onMouseLeave
+        );
+        window.removeEventListener("touchend", this._onTouchEnd);
+      }
+      isInside(x: number, y: number) {
+        if (!this.container) return false;
+        const r = this.container.getBoundingClientRect();
+        return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
       }
       setCoords(x: number, y: number) {
         if (!this.container) return;
@@ -223,7 +241,13 @@ export default function LiquidEther({
         const rect = this.container.getBoundingClientRect();
         const nx = (x - rect.left) / rect.width;
         const ny = (y - rect.top) / rect.height;
-        this.coords.set(nx * 2 - 1, -(ny * 2 - 1));
+        this.target.set(nx * 2 - 1, -(ny * 2 - 1));
+        if (!this.hasTarget) {
+          // First contact: start from here rather than gliding in from 0,0
+          this.coords.copy(this.target);
+          this.coords_old.copy(this.target);
+          this.hasTarget = true;
+        }
         this.mouseMoved = true;
         this.timer = window.setTimeout(() => {
           this.mouseMoved = false;
@@ -234,6 +258,12 @@ export default function LiquidEther({
         this.mouseMoved = true;
       }
       onDocumentMouseMove(event: MouseEvent) {
+        // Outside the hero area: hand control back to the auto demo
+        if (!this.isInside(event.clientX, event.clientY)) {
+          this.isHoverInside = false;
+          return;
+        }
+        this.isHoverInside = true;
         if (this.onInteract) this.onInteract();
         if (this.isAutoActive && !this.hasUserControl && !this.takeoverActive) {
           if (!this.container) return;
@@ -254,28 +284,34 @@ export default function LiquidEther({
       onDocumentTouchStart(event: TouchEvent) {
         if (event.touches.length === 1) {
           const t = event.touches[0];
+          if (!this.isInside(t.clientX, t.clientY)) return;
+          this.isHoverInside = true;
           if (this.onInteract) this.onInteract();
-          this.setCoords(t.pageX, t.pageY);
+          this.setCoords(t.clientX, t.clientY);
           this.hasUserControl = true;
         }
       }
       onDocumentTouchMove(event: TouchEvent) {
         if (event.touches.length === 1) {
           const t = event.touches[0];
+          if (!this.isInside(t.clientX, t.clientY)) return;
           if (this.onInteract) this.onInteract();
-          this.setCoords(t.pageX, t.pageY);
+          this.setCoords(t.clientX, t.clientY);
         }
       }
       onTouchEnd() {
         this.isHoverInside = false;
       }
-      onMouseEnter() {
-        this.isHoverInside = true;
-      }
       onMouseLeave() {
         this.isHoverInside = false;
       }
       update() {
+        const now = performance.now();
+        const dt = Math.min((now - this.lastUpdate) / 1000, 0.1);
+        this.lastUpdate = now;
+        if (this.hasTarget && !this.takeoverActive && !this.isAutoActive) {
+          this.coords.lerp(this.target, 1 - Math.exp(-this.followRate * dt));
+        }
         if (this.takeoverActive) {
           const t =
             (performance.now() - this.takeoverStartTime) /
@@ -283,6 +319,8 @@ export default function LiquidEther({
           if (t >= 1) {
             this.takeoverActive = false;
             this.coords.copy(this.takeoverTo);
+            this.target.copy(this.takeoverTo);
+            this.hasTarget = true;
             this.coords_old.copy(this.coords);
             this.diff.set(0, 0);
           } else {

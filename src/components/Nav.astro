@@ -21,44 +21,58 @@ const navItems = [
 <div class="flex justify-center w-full">
   <nav
     id="main-nav"
-    class="bg-transparent fixed left-1/2 -translate-x-1/2 z-[100] backdrop-blur-xl transition-all duration-500 ease-in-out md:top-6 md:bottom-auto bottom-4 floating-dock-nav"
+    class="bg-transparent fixed left-1/2 -translate-x-1/2 z-[100] backdrop-blur-xl md:top-6 md:bottom-auto bottom-4 floating-dock-nav"
   >
     <div
-      class="container mx-auto flex justify-center items-center md:flex-col md:items-center md:justify-center"
+      class="nav-inner relative container mx-auto flex justify-center items-center md:flex-col md:items-center md:justify-center"
     >
+      <!-- Active highlights: one per layout, springing between items -->
+      <span
+        class="nav-pill hidden md:block absolute left-0 top-0 w-10 h-10 rounded-full bg-white pointer-events-none"
+        aria-hidden="true"
+        style="transform: scale(0)"></span>
+      <span
+        class="nav-pill-mobile md:hidden absolute left-0 top-0 rounded-2xl bg-[var(--accent)] pointer-events-none"
+        aria-hidden="true"
+        style="opacity: 0"></span>
+
       <ul
-        class="hidden md:flex items-end gap-4 px-4 pb-3 pt-4 h-16 md:flex-col"
+        class="nav-list hidden md:flex items-end gap-4 px-4 pb-3 pt-4 h-16 md:flex-col"
       >
         {
           navItems.map((item) => (
             <li class="nav-item">
               <a
                 href={item.href}
-                class="nav-link flex flex-col items-center justify-center relative rounded-full bg-gray-200 dark:bg-neutral-800 transition-all duration-300 hover:scale-110"
-                data-title={item.label}
+                class="nav-link flex flex-col items-center justify-center relative rounded-full bg-gray-200 dark:bg-neutral-800"
+                aria-label={item.label}
               >
-                <div class="nav-tooltip absolute left-full -translate-y-1/2 ml-2 px-2 py-1 bg-gray-100 dark:bg-neutral-800 rounded-md text-xs whitespace-nowrap text-neutral-700 dark:text-white opacity-0 pointer-events-none transition-all duration-200 md:block hidden">
-                  {item.label}
-                </div>
                 <span class="nav-icon flex items-center justify-center text-neutral-600 dark:text-neutral-300">
                   <Fragment set:html={item.icon} />
                 </span>
               </a>
+              <!-- Sibling of the link, so the link's hover scale doesn't stretch it -->
+              <span
+                class="nav-tooltip absolute inset-y-0 my-auto h-fit px-2.5 py-1 rounded-md bg-[var(--surface-3)] text-[var(--white)] text-xs whitespace-nowrap pointer-events-none"
+                style="opacity: 0"
+                aria-hidden="true"
+              >
+                {item.label}
+              </span>
             </li>
           ))
         }
       </ul>
 
       <!-- Mobile Navigation -->
-      <ul class="flex md:hidden w-full justify-between px-6 py-3 gap-4">
+      <ul class="nav-list flex md:hidden w-full justify-between px-6 py-3 gap-4">
         {
           navItems.map((item) => (
-            <li class="flex-1">
+            <li class="nav-item-mobile flex-1">
               <a
                 href={item.href}
-                class="nav-link-mobile flex flex-col items-center gap-1 text-neutral-600 dark:text-neutral-300 transition-colors text-xs relative group"
+                class="nav-link-mobile flex flex-col items-center gap-1 py-1 text-neutral-600 dark:text-neutral-300 text-xs relative"
               >
-                <div class="nav-indicator absolute -left-2 top-1/2 -translate-y-1/2 w-1 h-1 rounded-full transition-all duration-300 scale-0 opacity-0" />
                 <span class="flex items-center justify-center w-6 h-6">
                   <Fragment set:html={item.icon} />
                 </span>
@@ -76,13 +90,11 @@ const navItems = [
   .floating-dock-nav {
     background: var(--surface-1);
     border-radius: 9999px;
-    /* transform: translateX(-50%); */
     transition:
       width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-      background 0.3s,
+      background 0.4s ease,
       border-radius 0.3s,
-      backdrop-filter 0.3s,
-      transform 0.3s;
+      backdrop-filter 0.4s ease;
   }
 
   /* Translucent so the blur shows through, but toned enough to stand off the page. */
@@ -90,6 +102,22 @@ const navItems = [
     background: color-mix(in srgb, var(--surface-1) 75%, transparent);
     border-radius: 9999px;
     backdrop-filter: blur(20px);
+  }
+
+  /* Entrance starting state (played by the script below with Motion). */
+  :global(html.motion-ready) #main-nav {
+    clip-path: inset(0% 50% 0% 50% round 24px);
+  }
+  /*
+   * After the entrance: unclip so hover labels can sit outside the dock.
+   * !important beats both Motion's committed inline value and any animation fill.
+   */
+  #main-nav.nav-entered {
+    clip-path: none !important;
+  }
+  :global(html.motion-ready) #main-nav .nav-item,
+  :global(html.motion-ready) #main-nav .nav-item-mobile {
+    opacity: 0;
   }
 
   /* Desktop Navigation Styles */
@@ -108,23 +136,32 @@ const navItems = [
       padding: 1.5rem 0;
       backdrop-filter: blur(20px);
     }
+    :global(html.motion-ready) #main-nav {
+      clip-path: inset(50% 0% 50% 0% round 36px);
+    }
     .nav-item {
       position: relative;
     }
     .nav-link {
       width: 40px;
       height: 40px;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      /* Only colours transition in CSS: scale is driven by Motion springs. */
+      transition: background-color 0.35s ease;
     }
-    .nav-link:hover .nav-tooltip {
-      opacity: 1;
-      transform: none;
-    }
+    /* The white pill behind it shows through instead. */
     .nav-link.active {
-      background: white;
+      background-color: transparent;
     }
     .nav-link.active .nav-icon {
       color: #121212;
+    }
+    /*
+     * Past the dock's own edge: item's right edge + the list's 1rem side
+     * padding + a small gap.
+     */
+    .nav-tooltip {
+      left: calc(100% + 1rem + 0.75rem);
+      transform-origin: left center;
     }
   }
 
@@ -140,9 +177,8 @@ const navItems = [
       border-radius: 1.5rem;
     }
 
-    .nav-link-mobile.active .nav-indicator {
-      transform: translateY(-50%) scale(1);
-      opacity: 1;
+    .nav-link-mobile {
+      transition: color 0.35s ease;
     }
 
     .nav-link-mobile.active {
@@ -155,71 +191,204 @@ const navItems = [
   }
 
   .nav-icon {
-    transition: all 0.3s ease;
+    transition: color 0.35s ease;
   }
 </style>
 
 <script>
-  const nav = document.getElementById("main-nav");
-  let rafId = null;
+  import {
+    animate,
+    hover,
+    press,
+    stagger,
+    type AnimationOptions,
+  } from "motion";
 
-  function updateNav() {
-    if (window.scrollY > 0) {
-      nav?.classList.add("scrolling");
-    } else {
-      nav?.classList.remove("scrolling");
-    }
-    rafId = null;
-  }
+  const nav = document.getElementById("main-nav") as HTMLElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const spring = (visualDuration: number, bounce: number): AnimationOptions =>
+    reduce ? { duration: 0 } : { type: "spring", visualDuration, bounce };
+
+  /* ---------- Background while scrolling ---------- */
+
+  let rafId = 0;
+  const updateNav = () => {
+    nav.classList.toggle("scrolling", window.scrollY > 0);
+    rafId = 0;
+  };
   window.addEventListener(
     "scroll",
     () => {
-      if (!rafId) {
-        rafId = requestAnimationFrame(updateNav);
-      }
+      if (!rafId) rafId = requestAnimationFrame(updateNav);
     },
     { passive: true },
   );
+  updateNav();
 
-  // Smooth scrolling for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
+  /* ---------- Smooth scrolling for anchor links ---------- */
+
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
       e.preventDefault();
-      const target = e.currentTarget as HTMLAnchorElement;
-      const targetId = target.getAttribute("href")?.substring(1) || "";
-      const targetElement = document.getElementById(targetId);
-      if (targetElement) {
-        targetElement.scrollIntoView({
-          behavior: "smooth",
-        });
-      }
+      const id = anchor.getAttribute("href")?.substring(1) || "";
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     });
   });
 
-  // Active section detection
-  document.addEventListener("DOMContentLoaded", () => {
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll("nav a[href^='#']");
-    const observerOptions = { threshold: 0.2 };
+  /* ---------- Sliding active highlight ---------- */
 
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) => link.classList.remove("active"));
-          const id = entry.target.getAttribute("id");
-          const activeLink = document.querySelector(`nav a[href="#${id}"]`);
-          if (activeLink) {
-            activeLink.classList.add("active");
-          }
-        }
-      });
-    };
+  const pill = nav.querySelector<HTMLElement>(".nav-pill")!;
+  const pillMobile = nav.querySelector<HTMLElement>(".nav-pill-mobile")!;
+  const links = nav.querySelectorAll<HTMLAnchorElement>("a[href^='#']");
 
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions,
+  let activeId: string | null = null;
+  let navReady = false; // pills wait for the entrance before appearing
+  let pillShown = false;
+  let pillMobileShown = false;
+
+  const isRendered = (el: HTMLElement) => el.offsetParent !== null;
+
+  // offsetLeft/Top ignore transforms, so hover scaling never skews the targets.
+  function placePills(instant: boolean) {
+    if (!activeId) return;
+
+    const item = nav
+      .querySelector(`.nav-link[href="#${activeId}"]`)
+      ?.closest<HTMLElement>(".nav-item");
+    if (item && isRendered(item)) {
+      const to = { x: item.offsetLeft, y: item.offsetTop };
+      if (!pillShown || instant) {
+        animate(pill, to, { duration: 0 });
+        if (!pillShown) animate(pill, { scale: [0, 1] }, spring(0.45, 0.35));
+        pillShown = true;
+      } else {
+        animate(pill, to, spring(0.45, 0.28));
+      }
+    }
+
+    const itemMobile = nav
+      .querySelector(`.nav-link-mobile[href="#${activeId}"]`)
+      ?.closest<HTMLElement>(".nav-item-mobile");
+    if (itemMobile && isRendered(itemMobile)) {
+      pillMobile.style.width = itemMobile.offsetWidth + 8 + "px";
+      pillMobile.style.height = itemMobile.offsetHeight + "px";
+      const to = { x: itemMobile.offsetLeft - 4, y: itemMobile.offsetTop };
+      if (!pillMobileShown || instant) {
+        animate(pillMobile, to, { duration: 0 });
+        if (!pillMobileShown)
+          animate(pillMobile, { opacity: [0, 1], scale: [0.8, 1] }, spring(0.4, 0.3));
+        pillMobileShown = true;
+      } else {
+        animate(pillMobile, to, spring(0.45, 0.22));
+      }
+    }
+  }
+
+  function setActive(id: string) {
+    if (id === activeId) return;
+    activeId = id;
+    links.forEach((link) =>
+      link.classList.toggle("active", link.getAttribute("href") === `#${id}`),
     );
-    sections.forEach((section) => observer.observe(section));
+    if (navReady) placePills(false);
+  }
+
+  // While a nav click is smooth-scrolling, ignore the sections flying past.
+  let lockedUntil = 0;
+  links.forEach((link) => {
+    link.addEventListener("click", () => {
+      setActive(link.getAttribute("href")!.substring(1));
+      lockedUntil = performance.now() + 1200;
+      window.addEventListener("scrollend", () => (lockedUntil = 0), { once: true });
+    });
   });
+
+  // A section becomes active once it crosses a line just above mid-screen,
+  // so only one can match at a time and the highlight never flickers.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (performance.now() < lockedUntil) return;
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    },
+    { rootMargin: "-45% 0px -54% 0px" },
+  );
+  document.querySelectorAll("section[id]").forEach((s) => observer.observe(s));
+
+  let resizeRaf = 0;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => placePills(true));
+  });
+
+  /* ---------- Hover / press springs and labels (desktop) ---------- */
+
+  nav.querySelectorAll<HTMLElement>(".nav-link").forEach((link) => {
+    const tooltip = link.parentElement!.querySelector<HTMLElement>(".nav-tooltip")!;
+
+    hover(link, () => {
+      animate(link, { scale: 1.12 }, spring(0.3, 0.45));
+      animate(tooltip, { opacity: 1, x: 0, scale: 1 }, spring(0.25, 0.2));
+      return () => {
+        animate(link, { scale: 1 }, spring(0.35, 0.3));
+        animate(tooltip, { opacity: 0, x: -6, scale: 0.96 }, { duration: reduce ? 0 : 0.15 });
+      };
+    });
+
+    press(link, () => {
+      animate(link, { scale: 0.92 }, spring(0.15, 0.2));
+      return () => animate(link, { scale: link.matches(":hover") ? 1.12 : 1 }, spring(0.3, 0.5));
+    });
+
+    animate(tooltip, { x: -6, scale: 0.96 }, { duration: 0 });
+  });
+
+  /* ---------- Entrance: the dock unfolds, then the items pop in ---------- */
+
+  async function enter() {
+    const desktop = matchMedia("(min-width: 768px)").matches;
+    const items = nav.querySelectorAll<HTMLElement>(".nav-item, .nav-item-mobile");
+
+    if (!document.documentElement.classList.contains("motion-ready")) {
+      nav.classList.add("nav-entered");
+      navReady = true;
+      placePills(true);
+      return;
+    }
+
+    const visible = Array.from(items).filter(isRendered);
+    // The layout that is display:none can't animate; just show it.
+    items.forEach((item) => {
+      if (!visible.includes(item)) item.style.opacity = "1";
+    });
+
+    const open = desktop
+      ? ["inset(50% 0% 50% 0% round 36px)", "inset(0% 0% 0% 0% round 36px)"]
+      : ["inset(0% 50% 0% 50% round 24px)", "inset(0% 0% 0% 0% round 24px)"];
+
+    const unfold = animate(
+      nav,
+      { clipPath: open, opacity: [0, 1] },
+      { duration: 0.7, ease: [0.65, 0, 0.35, 1], delay: 0.45 },
+    );
+    const pop = animate(
+      visible,
+      { opacity: [0, 1], scale: [0.4, 1] },
+      { type: "spring", visualDuration: 0.45, bounce: 0.4, delay: stagger(0.07, { startDelay: 0.75 }) },
+    );
+
+    // Pills slide in while the last item is still settling.
+    setTimeout(() => {
+      navReady = true;
+      placePills(true);
+    }, 1050);
+
+    await unfold;
+    nav.classList.add("nav-entered");
+    await pop;
+  }
+
+  enter();
 </script>

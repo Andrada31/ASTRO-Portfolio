@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { m, type Variants } from "framer-motion";
+import { m, type Variants } from "motion/react";
 import MotionProvider from "./MotionProvider";
 
 const panelVariants: Variants = {
