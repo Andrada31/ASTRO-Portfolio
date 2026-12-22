@@ -55,6 +55,37 @@ const data = [
 
 import { useState, useEffect } from "react";
 
+// On phones the side labels ("AI Integration", "Data Mining") are too wide
+// for the screen, so they break onto two lines. Top and bottom labels stay
+// on one line because they have room.
+const MobileTick = ({
+  x,
+  y,
+  payload,
+  textAnchor,
+}: {
+  x?: number;
+  y?: number;
+  payload?: { value: string };
+  textAnchor?: "start" | "middle" | "end";
+}) => {
+  const label = String(payload?.value ?? "");
+  const lines = textAnchor === "middle" ? [label] : label.split(" ");
+  return (
+    <text x={x} y={y} textAnchor={textAnchor} fill="#bfc7d5" fontSize={11}>
+      {lines.map((line, i) => (
+        <tspan
+          key={line}
+          x={x}
+          dy={i === 0 ? (lines.length > 1 ? "-0.2em" : "0.35em") : "1.15em"}
+        >
+          {line}
+        </tspan>
+      ))}
+    </text>
+  );
+};
+
 const RadarChartComponent = () => {
   const [isMobile, setIsMobile] = useState(false);
 
@@ -68,21 +99,26 @@ const RadarChartComponent = () => {
   }, []);
 
   return (
-    <ResponsiveContainer width="100%" height={isMobile ? 250 : 400}>
+    <ResponsiveContainer width="100%" height={isMobile ? 300 : 400}>
       <RadarChart
         cx="50%"
-        cy="50%"
-        outerRadius={isMobile ? "60%" : "90%"}
+        cy={isMobile ? "46%" : "50%"}
+        outerRadius={isMobile ? "62%" : "90%"}
+        margin={isMobile ? { top: 0, right: 0, bottom: 0, left: 0 } : undefined}
         data={data}
       >
         <PolarGrid />
         <PolarAngleAxis
           dataKey="subject"
-          tick={{ fontSize: 12, fill: "#bfc7d5" }}
+          tick={
+            isMobile ? <MobileTick /> : { fontSize: 12, fill: "#bfc7d5" }
+          }
         />
+        {/* The 0-100 scale would sit on top of the shapes on a small chart */}
         <PolarRadiusAxis
           domain={[0, 100]}
-          tick={{ fontSize: 12, fill: "#bfc7d5" }}
+          tick={isMobile ? false : { fontSize: 12, fill: "#bfc7d5" }}
+          axisLine={!isMobile}
         />
 
         <Radar
@@ -113,8 +149,11 @@ const RadarChartComponent = () => {
           layout={isMobile ? "horizontal" : "vertical"}
           align={isMobile ? "center" : "right"}
           verticalAlign={isMobile ? "bottom" : "middle"}
+          iconSize={isMobile ? 10 : 14}
           wrapperStyle={
-            isMobile ? { paddingTop: 20 } : { fontSize: 12, paddingLeft: 22 }
+            isMobile
+              ? { fontSize: 12, paddingTop: 4 }
+              : { fontSize: 12, paddingLeft: 22 }
           }
         />
       </RadarChart>

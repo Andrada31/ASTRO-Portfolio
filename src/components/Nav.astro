@@ -6,6 +6,11 @@ const navItems = [
     icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21 20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9.48907C3 9.18048 3.14247 8.88917 3.38606 8.69972L11.3861 2.47749C11.7472 2.19663 12.2528 2.19663 12.6139 2.47749L20.6139 8.69972C20.8575 8.88917 21 9.18048 21 9.48907V20ZM19 19V9.97815L12 4.53371L5 9.97815V19H19Z"></path></svg>`,
   },
   {
+    label: "About",
+    href: "#about",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20 22H18V20C18 18.3431 16.6569 17 15 17H9C7.34315 17 6 18.3431 6 20V22H4V20C4 17.2386 6.23858 15 9 15H15C17.7614 15 20 17.2386 20 20V22ZM12 13C8.68629 13 6 10.3137 6 7C6 3.68629 8.68629 1 12 1C15.3137 1 18 3.68629 18 7C18 10.3137 15.3137 13 12 13ZM12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z"></path></svg>`,
+  },
+  {
     label: "Projects",
     href: "#projects",
     icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4 5V19H20V7H11.5858L9.58579 5H4ZM12.4142 5H21C21.5523 5 22 5.44772 22 6V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H10.4142L12.4142 5Z"></path></svg>`,
@@ -32,7 +37,7 @@ const navItems = [
         aria-hidden="true"
         style="transform: scale(0)"></span>
       <span
-        class="nav-pill-mobile md:hidden absolute left-0 top-0 rounded-2xl bg-[var(--accent)] pointer-events-none"
+        class="nav-pill-mobile md:hidden absolute left-0 top-0 rounded-2xl bg-white pointer-events-none"
         aria-hidden="true"
         style="opacity: 0"></span>
 
@@ -131,8 +136,9 @@ const navItems = [
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 220px;
-      min-height: 220px;
+      /* Four 40px icons with 1rem gaps, plus the same 34px above and below */
+      height: 276px;
+      min-height: 276px;
       padding: 1.5rem 0;
       /* Centre the icon stack vertically in the dock */
       display: flex;
@@ -183,8 +189,9 @@ const navItems = [
       transition: color 0.35s ease;
     }
 
+    /* Same as desktop: dark icon and label on the white pill */
     .nav-link-mobile.active {
-      color: #7359b2 !important;
+      color: #121212 !important;
     }
 
     body {

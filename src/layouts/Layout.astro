@@ -50,7 +50,8 @@ const favicon = await getImage({ src: faviconSrc, width: 64, format: "png" });
     </script>
   </head>
   <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
-    <div class="absolute inset-0 -z-10">
+    <!-- The haze covers the first screen; fade its bottom so it never ends in a hard line -->
+    <div class="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_60%,transparent)]">
       <LiquidBackground client:idle />
     </div>
     <slot />

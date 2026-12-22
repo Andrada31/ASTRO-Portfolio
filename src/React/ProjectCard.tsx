@@ -227,30 +227,52 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     setIsModalOpen(false);
   };
 
+  // Hovering the card plays the project's clip in place of the screenshot
+  const previewUrl = media?.find((item) => item.type === "video")?.url;
+  const previewRef = useRef<HTMLVideoElement>(null);
+  const [previewSrc, setPreviewSrc] = useState<string>();
+  const [isPreviewing, setIsPreviewing] = useState(false);
+  const [previewPlaying, setPreviewPlaying] = useState(false);
+
+  useEffect(() => {
+    const v = previewRef.current;
+    if (!v) return;
+    if (isPreviewing) {
+      v.currentTime = 0; // always start the clip from the beginning
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+      setPreviewPlaying(false);
+    }
+  }, [isPreviewing, previewSrc]);
+
+  const startPreview = (e: React.PointerEvent) => {
+    if (e.pointerType === "touch" || !previewUrl) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setPreviewSrc(previewUrl); // the clip only downloads once someone hovers
+    setIsPreviewing(true);
+  };
+
+  const stopPreview = () => setIsPreviewing(false);
+
   return (
     <MotionProvider>
       <style>{`
+        /* The card fills its column (up to 30em) and keeps its 30 x 18
+           proportions, so it never spills past the page's side padding. */
+        .main {
+          width: 100%;
+          max-width: 30em;
+        }
         .card {
-          width: 30em;
-          height: 18em;
+          width: 100%;
+          aspect-ratio: 5 / 3;
           background-color: var(--surface-1);
-          padding: 20px;
+          padding: 12px;
           border-radius: 20px;
           cursor: pointer;
           overflow: hidden;
           position: relative;
-        }
-        @media (max-width: 640px) {
-          .card {
-            width: 95vw;
-            max-width: 22em;
-            height: 12em;
-          }
-          .card_back {
-            width: 95vw;
-            max-width: 20em;
-            height: 8em;
-          }
         }
         .card img {
           width: 100%;
@@ -258,6 +280,21 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           height: 100%;
           object-fit: cover;
           display: block;
+        }
+        .card_video {
+          position: absolute;
+          top: 12px;
+          left: 12px;
+          width: calc(100% - 24px);
+          height: calc(100% - 24px);
+          border-radius: 12px;
+          object-fit: cover;
+          opacity: 0;
+          transition: opacity 0.25s ease;
+          pointer-events: none;
+        }
+        .card_video.is-playing {
+          opacity: 1;
         }
         .fl {
           display: flex;
@@ -279,24 +316,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         .fl:hover .fullscreen_svg {
           fill: white;
         }
-        .card_back {
-          position: absolute;
-          width: 29em;
-          height: 8em;
-          background: var(--surface-2);
-          border-radius: 7px;
-          margin-top: -11em;
-          transition: .2s ease-in-out;
-          z-index: -1;
-        }
-        .main:hover .card_back {
-          margin-top: -7em;
-          margin-left: 0.5em;
-          scale: 1.1;
-          height: 12em;
-          cursor: pointer;
-        }
-
         .data {
           display: flex;
           flex-direction: row;
@@ -352,24 +371,40 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         }
       `}</style>
       <m.div
-        className="flex flex-col items-start justify-start pb-4"
+        className="w-full flex flex-col items-start justify-start pb-4"
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.6, ease: easeOut, delay }}
       >
-        <div className="main relative">
+        <div
+          className="main relative"
+          onPointerEnter={startPreview}
+          onPointerLeave={stopPreview}
+        >
           <div className="card">
             <a href="#" onClick={openModal}>
               <img src={image} alt="Project" loading="lazy" decoding="async" />
             </a>
+            {previewSrc && (
+              <video
+                ref={previewRef}
+                className={`card_video${previewPlaying ? " is-playing" : ""}`}
+                src={previewSrc}
+                muted
+                loop
+                playsInline
+                aria-hidden="true"
+                tabIndex={-1}
+                onPlaying={() => setPreviewPlaying(true)}
+              />
+            )}
             <div className="card_content">
               <label className="switch_738">
                 <span className="slider_738" />
               </label>
             </div>
           </div>
-          <div className="card_back" />
           <div className="data" style={{ alignItems: "center" }}>
             <div className="img">
               {logo ? (
