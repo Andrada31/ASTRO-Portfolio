@@ -98,16 +98,20 @@ import LikeButton from "../React/LikeButton.tsx";
       </div>
 
       <div class="flex flex-col items-center lg:items-start">
-        <div class="w-full max-w-md">
-          <iframe
-            data-testid="embed-iframe"
-            style="border-radius:12px"
-            src="https://open.spotify.com/embed/playlist/4L3ayF2R8I4G8zd1ylJjFr?utm_source=generator"
-            width="100%"
-            height="200"
-            allowfullscreen=""
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"></iframe>
+        <!-- Spotify's player can't shrink below about 270px without being cut.
+             In a narrower box it is drawn at 280px and scaled down to fit. -->
+        <div class="spotify-box w-full max-w-md">
+          <div class="spotify-scale">
+            <iframe
+              data-testid="embed-iframe"
+              style="border-radius:12px"
+              src="https://open.spotify.com/embed/playlist/4L3ayF2R8I4G8zd1ylJjFr?utm_source=generator"
+              width="100%"
+              height="200"
+              allowfullscreen=""
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"></iframe>
+          </div>
         </div>
       </div>
     </div>
@@ -124,3 +128,30 @@ import LikeButton from "../React/LikeButton.tsx";
     </div>
   </div>
 </footer>
+
+<style>
+  .spotify-box {
+    --spotify-scale: 1;
+    height: calc(200px * var(--spotify-scale));
+  }
+  .spotify-scale {
+    width: max(100%, 280px);
+    transform: scale(var(--spotify-scale));
+    transform-origin: top left;
+  }
+  .spotify-scale iframe {
+    display: block;
+  }
+</style>
+
+<script>
+  // Spotify's smallest width that shows the whole player
+  const PLAYER_MIN_WIDTH = 280;
+  const box = document.querySelector<HTMLElement>(".spotify-box");
+  if (box) {
+    new ResizeObserver(([entry]) => {
+      const scale = Math.min(1, entry.contentRect.width / PLAYER_MIN_WIDTH);
+      box.style.setProperty("--spotify-scale", String(scale));
+    }).observe(box);
+  }
+</script>
