@@ -656,18 +656,18 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                       {facts && facts.length > 0 && (
                         <m.dl
                           variants={listVariants}
-                          className="grid grid-cols-3 gap-2"
+                          className="flex flex-wrap gap-1.5 sm:gap-2 sm:grid sm:grid-cols-3"
                         >
                           {facts.map((fact) => (
                             <m.div
                               key={fact.label}
                               variants={chipVariants}
-                              className="bg-[var(--surface-2)] rounded-xl px-3.5 py-3 min-w-0"
+                              className="flex-auto sm:flex-none bg-[var(--surface-2)] rounded-xl px-[9px] sm:px-3.5 py-3 min-w-0"
                             >
                               <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--white-icon)]">
                                 {fact.label}
                               </dt>
-                              <dd className="mt-1 text-sm font-medium leading-snug text-[var(--white)]">
+                              <dd className="mt-1 text-[13px] sm:text-sm font-medium leading-snug text-[var(--white)] whitespace-nowrap sm:whitespace-normal">
                                 {fact.value}
                               </dd>
                             </m.div>
@@ -748,14 +748,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   {(hasLiveLink || hasCodeLink) && (
                     <m.footer
                       variants={riseVariants}
-                      className="sticky bottom-0 lg:static mt-auto flex gap-3 px-5 py-4 md:px-7 lg:px-8 lg:py-5 bg-[var(--surface-2)]"
+                      className="sticky bottom-0 lg:static mt-auto flex gap-2 sm:gap-3 px-5 py-4 md:px-7 lg:px-8 lg:py-5 bg-[var(--surface-2)]"
                     >
                       {hasLiveLink && (
                         <a
                           href={externalLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--sec)] text-[var(--background)] font-medium text-sm hover:brightness-110 transition"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-[var(--sec)] text-[var(--background)] font-medium text-[13px] sm:text-sm whitespace-nowrap hover:brightness-110 transition"
                         >
                           View project
                           <svg
@@ -773,7 +773,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                           href={codeLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--surface-3)] text-[var(--white)] font-medium text-sm hover:bg-[var(--surface-4)] transition-colors"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-[var(--surface-3)] text-[var(--white)] font-medium text-[13px] sm:text-sm whitespace-nowrap hover:bg-[var(--surface-4)] transition-colors"
                         >
                           <svg
                             className="w-4 h-4"
