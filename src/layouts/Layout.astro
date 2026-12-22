@@ -7,17 +7,27 @@ import faviconSrc from "@/assets/favicon.png";
 
 interface Props {
   title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = "Andrada Paraczki is a web and AI developer in Timișoara, Romania, building academic web platforms in React and Next.js and computer-vision models in TensorFlow and PyTorch.",
+} = Astro.props;
 const favicon = await getImage({ src: faviconSrc, width: 64, format: "png" });
+
+// Link previews need absolute URLs: site + base from astro.config.mjs
+const siteUrl = new URL(import.meta.env.BASE_URL.replace(/\/?$/, "/"), Astro.site);
+// One page site: previews always point at the home page
+const pageUrl = siteUrl;
+const ogImage = new URL("og.png", siteUrl);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Web & AI Developer" />
+    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href={favicon.src} />
     <link
@@ -27,11 +37,22 @@ const favicon = await getImage({ src: faviconSrc, width: 64, format: "png" });
       type="font/woff2"
       crossorigin
     />
-    <meta property="og:title" content="Andrada Paraczki" />
-    <meta property="og:description" content="Web & AI Developer" />
-    <meta property="og:url" content="https://andradaparaczki.vercel.app" />
+    <!-- Link previews (LinkedIn, Slack, WhatsApp, X…). og.png is 1200×630. -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Andrada Paraczki Portfolio" />
+    <meta property="og:site_name" content="Andrada Paraczki" />
+    <meta property="og:title" content={`${title} · Web & AI Developer`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Andrada Paraczki, Web & AI Developer, Timișoara, Romania" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} · Web & AI Developer`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <title>{title}</title>
 
@@ -81,6 +102,13 @@ const favicon = await getImage({ src: faviconSrc, width: 64, format: "png" });
     --surface-3: #222222;
     --surface-4: #2b2b2b;
     --accent: color-mix(in oklab, var(--sec) 20%, var(--surface-2));
+
+    /*
+     * Desktop nav dock: centred at 40% of the viewport. Five 40px icons with
+     * 1rem gaps, plus 34px above and below. Sticky content lines up with its top.
+     */
+    --dock-height: 332px;
+    --dock-top: max(1.5rem, calc(40vh - var(--dock-height) / 2));
   }
 
   * {

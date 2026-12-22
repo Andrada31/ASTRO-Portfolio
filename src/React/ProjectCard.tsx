@@ -94,8 +94,10 @@ interface ProjectCardProps {
   text_s: string;
   image: string;
   logo?: string;
-  codeLink: string;
-  externalLink: string;
+  /** Leave out when the source isn't public. */
+  codeLink?: string;
+  /** Leave out when there is no live version. */
+  externalLink?: string;
   media?: { type: "image" | "video" | "iframe"; url: string }[];
   overview?: string;
   techStack?: { name: string; icon: string }[];
@@ -426,10 +428,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 <div className="text_s">{text_s}</div>
               </div>
               <div className="btns ml-2">
+                {hasCodeLink && (
                 <a
                   href={codeLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${text_m} source code`}
+                  title="Source code"
                   className="flex items-center justify-center"
                 >
                   {/* Code SVG (provided) */}
@@ -444,10 +449,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                     <path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" />
                   </svg>
                 </a>
+                )}
+                {hasLiveLink && (
                 <a
                   href={externalLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Open ${text_m}`}
+                  title="Live project"
                   className="flex items-center justify-center"
                 >
                   {/* External Link SVG */}
@@ -461,6 +470,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                     <path d="M5 5h5V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-5h-2v5H5V5z" />
                   </svg>
                 </a>
+                )}
               </div>
             </div>
           </div>

@@ -48,15 +48,15 @@ const [s5Src, s3Src, b1Src, japanSrc, reactecaSrc] = await Promise.all(
           media={[
             { type: 'video', url: '/ASTRO-Portfolio/videos/transfer-learning.mp4' }
           ]}
-          overview="My Bachelor's thesis explores how transfer learning helps pretrained CNNs (VGG16, ResNet50, EfficientNet) and YOLO detectors (YOLOv8-c, YOLOv11n) classify and detect deep-space objects (DSOs). A web interface runs live inference on telescope imagery and compares the models."
+          overview="My Bachelor's thesis explores how transfer learning helps pretrained CNNs (VGG16, ResNet50, EfficientNet) and YOLO detectors (YOLOv8-c, YOLOv11n) classify and detect deep-space objects (DSOs). A web interface runs live inference on telescope imagery and compares the models. I presented it at the Timișoara Students Research Hub."
           facts={[
             { label: 'Type', value: 'Thesis' },
             { label: 'Focus', value: 'Vision AI' },
             { label: 'Role', value: 'Sole author' }
           ]}
           highlights={[
-            'Classifies DSOs with VGG16, ResNet50, EfficientNet',
-            'Detects deep-space objects with YOLOv8 and v11',
+            'EfficientNet-B0 classifies DSOs with 94.6% test accuracy',
+            'YOLOv11n detects them at 92.1% mAP@50, up from 80.5% with YOLOv8',
             'Live inference with Grad-CAM activation maps'
           ]}
           contributions={[
@@ -79,10 +79,9 @@ const [s5Src, s3Src, b1Src, japanSrc, reactecaSrc] = await Promise.all(
           client:visible={{ rootMargin: "200px" }}
           delay={0.12}
           text_m="NEXUS Ecosystem"
-          text_s="LIVE"
+          text_s="Live"
           image={s3Src}
           logo="/ASTRO-Portfolio/svg/react.svg"
-          codeLink="https://nexus.e-uvt.ro/"
           externalLink="https://nexus.e-uvt.ro/"
           media={[
             { type: 'video', url: '/ASTRO-Portfolio/videos/nexus.mp4' }
@@ -117,7 +116,7 @@ const [s5Src, s3Src, b1Src, japanSrc, reactecaSrc] = await Promise.all(
           client:visible={{ rootMargin: "200px" }}
           delay={0}
           text_m="Reacteca"
-          text_s="LIVE"
+          text_s="Live"
           image={reactecaSrc}
           logo="/ASTRO-Portfolio/svg/react.svg"
           codeLink="https://github.com/Andrada31/Reacteca"
@@ -154,15 +153,14 @@ const [s5Src, s3Src, b1Src, japanSrc, reactecaSrc] = await Promise.all(
           client:visible={{ rootMargin: "200px" }}
           delay={0.12}
           text_m="Blackboard"
-          text_s="In progress.."
+          text_s="In progress"
           image={b1Src}
           logo="/ASTRO-Portfolio/svg/next.svg"
           codeLink="https://github.com/Andrada31/Blackboard"
-          externalLink="#"
           media={[
             { type: 'video', url: '/ASTRO-Portfolio/videos/blackboard.mp4' }
           ]}
-          overview="A modern, digital drawing application. Features include multi-layer support with visibility and opacity controls, drawing tools (pencil, eraser, shapes, text, fill), and an intuitive floating toolbar interface. State is managed via React Context API, using HTML5 Canvas API for real-time drawing operations."
+          overview="A digital drawing application. Features include multi-layer support with visibility and opacity controls, drawing tools (pencil, eraser, shapes, text, fill), and an intuitive floating toolbar interface. State is managed via React Context API, using HTML5 Canvas API for real-time drawing operations."
           facts={[
             { label: 'Type', value: 'Drawing app' },
             { label: 'Focus', value: 'Canvas' },
@@ -192,15 +190,14 @@ const [s5Src, s3Src, b1Src, japanSrc, reactecaSrc] = await Promise.all(
           client:visible={{ rootMargin: "200px" }}
           delay={0}
           text_m="Japan Parallax"
-          text_s="Demo"
+          text_s="Local"
           image={japanSrc}
           logo="/ASTRO-Portfolio/svg/HTML5.svg"
           codeLink="https://github.com/Andrada31/Japan-Parallax"
-          externalLink="#"
           media={[
             { type: 'video', url: '/ASTRO-Portfolio/videos/japan-parallax.mp4' }
           ]}
-          overview="A visually stunning showcase website demonstrating advanced CSS and JavaScript parallax scrolling techniques, beautifully themed around Japanese culture and landscapes."
+          overview="A one-page website themed on Japanese landscapes, built to practise layered parallax scrolling. Every effect is written in plain CSS and JavaScript, with no framework or library."
           facts={[
             { label: 'Type', value: 'Website' },
             { label: 'Focus', value: 'Parallax' },

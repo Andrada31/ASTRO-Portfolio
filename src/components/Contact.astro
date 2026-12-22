@@ -1,3 +1,7 @@
+---
+import { openTo } from "@/data/profile";
+---
+
 <section id="contact" class="w-full py-12 md:py-20">
   <div class="max-w-5xl mx-auto">
     <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec" data-animate="fade-up">
@@ -15,10 +19,14 @@
         <p class="mb-4">
           Have a question or a project in mind? Feel free to reach out.
         </p>
-        <div class="flex items-center gap-2">
-          <span>Location:</span>
-          <span class="text-[var(--white)]">Timișoara, Romania</span>
-        </div>
+        <dl class="grid grid-cols-[auto_1fr] gap-x-2 gap-y-2">
+          <dt>Location:</dt>
+          <dd class="text-[var(--white)]">Timișoara, Romania</dd>
+          <dt>Looking for:</dt>
+          <dd class="text-[var(--white)] first-letter:uppercase">
+            {openTo.roles} · {openTo.where}
+          </dd>
+        </dl>
       </div>
 
       <div>

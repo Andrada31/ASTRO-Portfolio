@@ -1,0 +1,62 @@
+---
+import ExperienceTimeline from "@/React/ExperienceTimeline";
+import { timeline, cvHref } from "@/data/profile";
+---
+
+<section id="experience" class="py-12 md:py-20 text-[var(--white)]">
+  <div
+    class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-10 lg:gap-16"
+  >
+    <!-- On wide screens the intro stays in view while the timeline scrolls past,
+         its top level with the top of the nav dock -->
+    <div class="lg:sticky lg:top-[var(--dock-top)] lg:self-start">
+      <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec" data-animate="fade-up">
+        My journey
+      </h2>
+      <h3
+        class="text-4xl md:text-5xl font-medium mb-6"
+        data-animate="fade-up"
+        data-delay="0.08"
+      >
+        Experience
+      </h3>
+      <p
+        class="max-w-md text-lg leading-relaxed text-pretty text-[var(--white-icon)]"
+        data-animate="fade-up"
+        data-delay="0.16"
+      >
+        Since 2023 I've been building web platforms for the West University of
+        Timișoara, alongside a degree in computer science and now a master's in
+        digital media and web development.
+      </p>
+      <div data-animate="fade-up" data-delay="0.24">
+        <a
+          href={cvHref}
+          download="Andrada-Paraczki-CV.pdf"
+          class="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--surface-2)] text-[var(--white)] hover:bg-[var(--surface-3)] transition-colors"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-5 text-[var(--sec)]"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Full details in my CV
+        </a>
+      </div>
+    </div>
+
+    <div data-animate="fade-up" data-delay="0.1">
+      <ExperienceTimeline client:visible entries={timeline} />
+    </div>
+  </div>
+</section>

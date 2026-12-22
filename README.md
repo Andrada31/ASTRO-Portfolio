@@ -1,103 +1,76 @@
 # ASTRO Portfolio
 
-Personal portfolio built with Astro, React, and Tailwind CSS.
+My personal portfolio, built with Astro, React and Tailwind CSS and deployed to GitHub Pages.
 
-## Live Sections
+## Sections
 
-- Home: intro, social links, tech logo wall, skills, and radar chart
-- Projects: highlighted project cards with code and live links
-- Contact: direct reach out section
-- Footer: social links, like button, stack info, and Spotify embed
+- **Home**: intro, availability, CV download, social links and a tech logo wall
+- **About**: who I am, a skills list and a radar chart
+- **Experience**: a scroll timeline of my work and education, adapted from my [Reacteca](https://github.com/Andrada31/Reacteca) component library
+- **Projects**: project cards that play a preview clip on hover and open a detailed modal
+- **Contact**: location and what I'm looking for (the form is closed for now)
+- **Footer**: social links, a like counter, the stack and a Spotify playlist
 
-## Tech Stack
+## Featured projects
 
-- Astro 5
-- React 19
-- TypeScript
+- [Transfer Learning in Astronomy](https://github.com/Andrada31/Transfer-Learning-in-Astronomy): my Bachelor's thesis on detecting and classifying deep-space objects
+- NEXUS Ecosystem: the West University of Timișoara's academic request platform
+- [Reacteca](https://github.com/Andrada31/Reacteca): my React component library
+- [Blackboard](https://github.com/Andrada31/Blackboard): a digital drawing app (in progress)
+- [Japan Parallax](https://github.com/Andrada31/Japan-Parallax): a parallax scrolling website
+
+## Tech stack
+
+- Astro 5, React 19, TypeScript
 - Tailwind CSS
-- Firebase
-- Recharts
-- Lottie (lottie-web)
-- Three.js
-- Framer Motion
+- Motion (animations), Lottie, Three.js, Recharts
+- Firebase Firestore (like counter)
 
-## Featured Projects
-
-- Transfer Learning in Astronomy
-- NEXUS Ecosystem
-- Svgl.app (Contributor)
-- Rifas Velez Web
-
-You can update project cards in src/components/Projects.astro.
-
-## Getting Started
-
-1. Clone the repository.
+## Getting started
 
 ```bash
-git clone https://github.com/Andrada31/portfolio
-cd portfolio
-```
-
-2. Install dependencies.
-
-```bash
+git clone https://github.com/Andrada31/ASTRO-Portfolio.git
+cd ASTRO-Portfolio
 pnpm install
-```
-
-3. Run the development server.
-
-```bash
 pnpm dev
 ```
 
-4. Open http://localhost:4321
+Then open http://localhost:4321/ASTRO-Portfolio/.
 
 ## Scripts
 
 ```bash
-pnpm dev      # Start dev server
+pnpm dev      # Start the dev server
 pnpm build    # Type-check and build for production
-pnpm preview  # Preview production build locally
+pnpm preview  # Preview the production build locally
 ```
 
-## Customization
+## Where things live
 
-- Personal info and hero section: src/components/Home.astro
-- Project list/cards: src/components/Projects.astro
-- Contact section: src/components/Contact.astro
-- Footer links and Spotify iframe: src/components/Footer.astro
-- Main page composition: src/pages/index.astro
+| What | File |
+| --- | --- |
+| Availability, CV path and timeline entries | `src/data/profile.ts` |
+| CV PDF | `public/cv/Andrada-Paraczki-CV.pdf` |
+| Link preview image (1200×630) | `public/og.png` |
+| Page metadata and link previews | `src/layouts/Layout.astro` |
+| Hero | `src/components/Home.astro` |
+| Project cards | `src/components/Projects.astro` |
+| Footer and Spotify embed | `src/components/Footer.astro` |
 
-To change the Spotify embed, replace the iframe src in src/components/Footer.astro.
-
-## Project Structure
+## Project structure
 
 ```text
 public/
-     png/
-     svg/
-     transformer.json
+  cv/            # CV download
+  png/  svg/  videos/
+  og.png         # link preview image
+  transformer.json
 src/
-     assets/        # images optimized at build time (astro:assets)
-     components/
-          Contact.astro
-          Footer.astro
-          Home.astro
-          LogoWall.astro
-          Nav.astro
-          Projects.astro
-     layouts/
-          Layout.astro
-     pages/
-          index.astro
-     React/
-          LikeButton.tsx
-          LiquidBackground.tsx
-          LiquidEther.tsx
-          LottieAnimation.tsx
-          MotionProvider.tsx
-          ProjectCard.tsx
-          RadarChartComponent.tsx
-          SkillsList.tsx
+  assets/        # images optimized at build time (astro:assets)
+  components/    # Home, About, Experience, Projects, Contact, Footer, Nav, LogoWall
+  data/          # profile.ts
+  layouts/       # Layout.astro
+  pages/         # index.astro, 404.astro
+  React/         # interactive islands (ProjectCard, ExperienceTimeline, LikeButton…)
+  scripts/       # motion.ts: scroll and load animations
 ```
