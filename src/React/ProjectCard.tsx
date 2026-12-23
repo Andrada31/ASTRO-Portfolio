@@ -100,7 +100,8 @@ interface ProjectCardProps {
   externalLink?: string;
   media?: { type: "image" | "video" | "iframe"; url: string }[];
   overview?: string;
-  techStack?: { name: string; icon: string }[];
+  /** `mono`: a one-colour (black) logo, tinted to match the chip text. */
+  techStack?: { name: string; icon: string; mono?: boolean }[];
   /** Short label/value pairs shown as tiles, e.g. { label: "Type", value: "Library" }. */
   facts?: { label: string; value: string }[];
   /** A few skimmable one-line points shown under the overview. */
@@ -111,7 +112,7 @@ interface ProjectCardProps {
   delay?: number;
 }
 
-type Tech = { name: string; icon: string };
+type Tech = { name: string; icon: string; mono?: boolean };
 
 /**
  * Keeps the tech stack on a single row: chips show icon + name while they fit,
@@ -156,14 +157,17 @@ const TechStackRow = ({ items }: { items: Tech[] }) => {
             key={i}
             variants={chipVariants}
             title={compact ? tech.name : undefined}
-            className={`flex items-center gap-2 py-1.5 bg-[var(--surface-2)] rounded-lg transition-colors hover:bg-[var(--accent)] whitespace-nowrap ${
-              compact ? "px-2" : "px-3"
+            className={`flex items-center gap-2 py-2.5 bg-[var(--surface-2)] rounded-xl transition-colors hover:bg-[var(--accent)] whitespace-nowrap ${
+              // px-4 would push Reacteca's five labelled chips past the 635px the row has
+              compact ? "px-2.5" : "px-3.5"
             }`}
           >
             <img
               src={tech.icon}
               alt={compact ? tech.name : ""}
               className="w-4 h-4 object-contain"
+              // Black logos vanish on the dark chip: turn them a mid grey (#999)
+              style={tech.mono ? { filter: "brightness(0) invert(0.6)" } : undefined}
             />
             {!compact && (
               <span className="text-sm text-[var(--white)]">{tech.name}</span>
