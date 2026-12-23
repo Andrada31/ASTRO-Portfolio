@@ -4,11 +4,11 @@ My personal portfolio, built with Astro, React and Tailwind CSS and deployed to 
 
 ## Sections
 
-- **Home**: intro, availability, CV download, social links and a tech logo wall
+- **Home**: intro, social links and a tech logo wall
 - **About**: who I am, a skills list and a radar chart
 - **Experience**: a scroll timeline of my work and education, adapted from my [Reacteca](https://github.com/Andrada31/Reacteca) component library
 - **Projects**: project cards that play a preview clip on hover and open a detailed modal
-- **Contact**: location and what I'm looking for (the form is closed for now)
+- **Contact**: location and a contact form (closed for now)
 - **Footer**: social links, a like counter, the stack and a Spotify playlist
 
 ## Featured projects
@@ -49,7 +49,7 @@ pnpm preview  # Preview the production build locally
 
 | What | File |
 | --- | --- |
-| Availability, CV path and timeline entries | `src/data/profile.ts` |
+| CV path and timeline entries | `src/data/profile.ts` |
 | CV PDF | `public/cv/Andrada-Paraczki-CV.pdf` |
 | Link preview image (1200×630) | `public/og.png` |
 | Page metadata and link previews | `src/layouts/Layout.astro` |

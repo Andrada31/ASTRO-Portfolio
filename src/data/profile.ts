@@ -3,13 +3,6 @@
  * Edit them here and every section picks up the change.
  */
 
-/** Shown as a badge in the hero and repeated in the Contact section. */
-export const openTo = {
-  /** Reads after "Open to …" in the hero. */
-  roles: "frontend & AI roles",
-  where: "Timișoara or remote",
-};
-
 /** The PDF in public/cv/. Replace that file to update the CV. */
 export const cvHref = "/ASTRO-Portfolio/cv/Andrada-Paraczki-CV.pdf";
 
